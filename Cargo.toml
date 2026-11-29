@@ -7,6 +7,7 @@ repository = "https://github.com/s1codes/broma"
 description = "Guilt free and efficient Soundboard"
 autotests = false
 license = "BSD-3-Clause"
+build = "build.rs"
 
 [dependencies]
 blake3 = { version = "1.8.7", features = ["pure"] }
@@ -28,6 +29,10 @@ pulseaudio = "0.3"
 
 [target.'cfg(not(target_os = "linux"))'.dependencies]
 global-hotkey = "0.10.0"
+
+[target.'cfg(windows)'.build-dependencies]
+winres = "0.1.12"
+
 
 [profile.release]
 strip = true
@@ -58,6 +63,8 @@ depends = [
 ]
 [package.metadata.packager.linux]
 generateDesktopEntry = true
+[package.metadata.packager.nsis]
+installer-icon = "assets/broma.ico"
 
 [package.metadata.generate-rpm]
 assets = [
@@ -69,3 +76,6 @@ assets = [
 alsa-lib = "*"
 libgcc = "*"
 glibc = "*"
+
+[package.metadata.winres]
+LegalCopyright = "Copyright © 2026"
