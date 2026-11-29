@@ -1,6 +1,6 @@
 [package]
 name = "broma"
-version = "1.0.1"
+version = "1.0.2"
 edition = "2024"
 authors = ["Sayantan Banerjee"]
 repository = "https://github.com/s1codes/broma"
